@@ -25,6 +25,7 @@ struct SourceLabel {
 #[derive(Clone, Debug, Hash, PartialEq, Eq, EncodeLabelSet)]
 struct FindingLabel {
     check: String,
+    kind: String,
     severity: String,
 }
 
@@ -148,6 +149,7 @@ impl Metrics {
             self.findings
                 .get_or_create(&FindingLabel {
                     check: f.check.clone(),
+                    kind: f.kind.clone(),
                     severity: f.severity.to_string(),
                 })
                 .inc();
